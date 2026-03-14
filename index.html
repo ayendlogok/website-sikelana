@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIKELANA - Sistem Informasi Kecamatan Desa Layak Anak</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .carousel-container {
+        width: 100%;
+        height: 350px;
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        margin-bottom: 2.5rem;
+        box-shadow: var(--shadow-lg);
+      }
+      .carousel-track {
+        display: flex;
+        width: 200%;
+        height: 100%;
+        animation: carousel-swipe 10s infinite alternate ease-in-out;
+      }
+      .carousel-slide {
+        width: 50%;
+        height: 100%;
+        position: relative;
+      }
+      .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .carousel-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .carousel-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .carousel-desc {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+      @keyframes carousel-swipe {
+        0%,
+        40% {
+          transform: translateX(0);
+        }
+        60%,
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .stat-card-new {
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .stat-card-new:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div
+          class="logo-text"
+          style="display: flex; align-items: center; gap: 0.75rem"
+        >
+          <img
+            src="assets\images\GKL20_purbalingga - Koleksilogo.com.png"
+            alt="Logo Purbalingga"
+            style="height: 40px"
+          />
+          <div style="line-height: 1">
+            <div
+              style="
+                font-size: 0.85rem;
+                color: var(--primary);
+                font-weight: 800;
+                letter-spacing: 2px;
+              "
+            >
+              SIKELANA
+            </div>
+            <div
+              style="
+                font-size: 0.65rem;
+                color: var(--text-muted);
+                font-weight: 600;
+              "
+            >
+              PURBALINGGA
+            </div>
+          </div>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link active">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="program.html" class="nav-link">
+              <i class="fa-solid fa-book"></i>
+              <span>Program</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="visualisasi.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Visualisasi Data</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tentang.html" class="nav-link">
+              <i class="fa-solid fa-info-circle"></i>
+              <span>Tentang</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <div class="sidebar-backdrop"></div>
+      <div class="main-wrapper">
+        <header class="top-header">
+          <div class="sidebar-toggle">
+            <i class="fa-solid fa-bars" id="menuBtn"></i>
+          </div>
+          <div
+            class="header-branding"
+            style="display: flex; align-items: center; gap: 1rem"
+          >
+            <img
+              src="assets\images\kominfo-seeklogo.png"
+              alt="Logo Kominfo"
+              style="height: 45px"
+            />
+            <div
+              style="border-left: 2px solid var(--border); padding-left: 1rem"
+            >
+              <div
+                style="
+                  font-weight: 700;
+                  color: var(--primary);
+                  font-size: 1.1rem;
+                  line-height: 1.2;
+                "
+              >
+                DINKOMINFO
+              </div>
+              <div
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-muted);
+                  font-weight: 500;
+                "
+              >
+                Kabupaten Purbalingga
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="content-body fade-in">
+          <div class="carousel-container fade-in delay-1">
+            <div class="carousel-track">
+              <div class="carousel-slide">
+                <img
+                  src="assets\images\purbalingga-hero.png"
+                  alt="SIKELANA Purbalingga - Bermain & Belajar"
+                />
+                <div class="carousel-overlay">
+                  <h2 class="carousel-title">
+                    Selamat Datang di SIKELANA Purbalingga
+                  </h2>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <img
+                  src="assets/images/sikelana-banner.png"
+                  alt="SIKELANA Banner"
+                />
+                <div class="carousel-overlay">
+                  <h2 class="carousel-title">Monitoring Digital Terpadu</h2>
+                  <p class="carousel-desc">
+                    Distribusi dan kelayakan fasilitas anak di berbagai
+                    kecamatan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="page-header fade-in delay-1"
+            style="
+              background: linear-gradient(to right, white, var(--bg-main));
+              padding: 2rem;
+              border-radius: var(--radius-lg);
+              border-left: 6px solid var(--accent);
+              margin-bottom: 2.5rem;
+            "
+          >
+            <h1 class="page-title">Pencapaian SIKELANA</h1>
+            <p class="page-subtitle">
+              Update statistik terkini berdasarkan data terbaru dari Google
+              Looker Studio.
+            </p>
+          </div>
+          <div
+            class="fade-in delay-2"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+              gap: 1.5rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div
+              class="card hover-scale"
+              style="border-left: 4px solid var(--primary)"
+            >
+              <div
+                style="
+                  color: var(--text-muted);
+                  font-size: 0.875rem;
+                  font-weight: 600;
+                "
+              >
+                SKOR RATA-RATA
+              </div>
+              <div
+                id="stat-rata-rata"
+                style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem"
+              >
+                Memuat...
+              </div>
+            </div>
+            <div
+              class="card hover-scale"
+              style="border-left: 4px solid var(--success)"
+            >
+              <div
+                style="
+                  color: var(--text-muted);
+                  font-size: 0.875rem;
+                  font-weight: 600;
+                "
+              >
+                KELAYAKAN TINGGI
+              </div>
+              <div
+                id="stat-tinggi"
+                style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem"
+              >
+                Memuat...
+              </div>
+            </div>
+            <div
+              class="card hover-scale"
+              style="border-left: 4px solid var(--warning)"
+            >
+              <div
+                style="
+                  color: var(--text-muted);
+                  font-size: 0.875rem;
+                  font-weight: 600;
+                "
+              >
+                KELAYAKAN SEDANG
+              </div>
+              <div
+                id="stat-sedang"
+                style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem"
+              >
+                Memuat...
+              </div>
+            </div>
+          </div>
+          <div
+            class="fade-in delay-3"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+              gap: 1.5rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div class="card hover-scale" style="padding: 1rem">
+              <h3 style="margin-bottom: 1rem; font-size: 1rem">
+                Data Per Kecamatan
+              </h3>
+              <div style="height: 250px; width: 100%">
+                <canvas id="kecamatanChart"></canvas>
+              </div>
+            </div>
+            <div class="card hover-scale" style="padding: 1rem">
+              <h3 style="margin-bottom: 1rem; font-size: 1rem">
+                Grafik Lingkar Kecamatan Desa Layak Anak
+              </h3>
+              <div style="height: 250px; width: 100%">
+                <canvas id="genderChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid-responsive" style="margin-top: 3rem">
+            <div class="news-column">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 1.5rem;
+                "
+              >
+                <h2
+                  style="
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: var(--primary);
+                  "
+                >
+                  Berita Terkini
+                </h2>
+                <a
+                  href="daftar-berita.html"
+                  style="
+                    color: var(--primary-alt);
+                    font-weight: 600;
+                    font-size: 0.875rem;
+                    text-decoration: none;
+                  "
+                  >Lihat Semua <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+              <div class="official-news-grid" id="newsContainer"></div>
+            </div>
+            <aside class="side-services">
+              <h2
+                style="
+                  font-size: 1.25rem;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin-bottom: 1.5rem;
+                "
+              >
+                Layanan Unggulan
+              </h2>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <a
+                  href="https://maturbup.purbalinggakab.go.id"
+                  target="_blank"
+                  class="card hover-scale"
+                  style="
+                    padding: 1rem;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 40px;
+                      height: 40px;
+                      border-radius: 8px;
+                      background: var(--accent-light);
+                      color: var(--accent);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.25rem;
+                    "
+                  >
+                    <i class="fa-solid fa-bullhorn"></i>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        font-weight: 700;
+                        color: var(--primary);
+                        font-size: 0.9rem;
+                      "
+                    >
+                      Maturbup PBG
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted)">
+                      Aspirasi & Pengaduan
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="https://data.purbalinggakab.go.id"
+                  target="_blank"
+                  class="card hover-scale"
+                  style="
+                    padding: 1rem;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 40px;
+                      height: 40px;
+                      border-radius: 8px;
+                      background: #dcfce7;
+                      color: #166534;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.25rem;
+                    "
+                  >
+                    <i class="fa-solid fa-database"></i>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        font-weight: 700;
+                        color: var(--primary);
+                        font-size: 0.9rem;
+                      "
+                    >
+                      Satu Data
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted)">
+                      Open Data Purbalingga
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="https://purbalinggakab.go.id"
+                  target="_blank"
+                  class="card hover-scale"
+                  style="
+                    padding: 1rem;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    margin-bottom: 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 40px;
+                      height: 40px;
+                      border-radius: 8px;
+                      background: #e0f2fe;
+                      color: #075985;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.25rem;
+                    "
+                  >
+                    <i class="fa-solid fa-earth-asia"></i>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        font-weight: 700;
+                        color: var(--primary);
+                        font-size: 0.9rem;
+                      "
+                    >
+                      Website Resmi
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted)">
+                      purbalinggakab.go.id
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </main>
+        <footer class="footer-official">
+          <div class="footer-content">
+            <div class="footer-brand">
+              <div class="logo-container">
+                <img
+                  src="assets\images\GKL20_purbalingga - Koleksilogo.com.png"
+                  alt="Logo Pemkab"
+                />
+                <img
+                  src="assets\images\kominfo-seeklogo.png"
+                  alt="Logo Kominfo"
+                />
+              </div>
+              <p
+                style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.5rem"
+              >
+                <b>SIKELANA</b>: Sistem Informasi Kecamatan Desa Layak Anak -
+                Dikelola oleh Dinas Komunikasi dan Informatika Kabupaten
+                Purbalingga.
+              </p>
+              <div class="footer-social-column">
+                <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0">
+                  Ikuti Media Sosial Kami:
+                </p>
+                <div style="display: flex; gap: 1.5rem; font-size: 1.5rem">
+                  <a
+                    href="https://www.facebook.com/dinkominfopbg"
+                    target="_blank"
+                    style="color: white"
+                    ><i class="fa-brands fa-facebook"></i
+                  ></a>
+                  <a
+                    href="https://www.instagram.com/dinkominfopbg"
+                    target="_blank"
+                    style="color: white"
+                    ><i class="fa-brands fa-instagram"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h4>Hubungi Kami</h4>
+              <ul class="footer-links">
+                <li>
+                  <i
+                    class="fa-solid fa-location-dot"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  Jl. Jend. Sudirman No. 1, Purbalingga
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-phone"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  (0281) 891000
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-envelope"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  dinkominfo@purbalinggakab.go.id
+                </li>
+              </ul>
+            </div>
+            <div class="footer-section">
+              <h4>Tautan Terkait</h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="https://purbalinggakab.go.id">Pemkab Purbalingga</a>
+                </li>
+                <li>
+                  <a href="https://kominfo.purbalinggakab.go.id"
+                    >Dinkominfo PBG</a
+                  >
+                </li>
+                <li>
+                  <a href="https://maturbup.purbalinggakab.go.id"
+                    >Maturbup Purbalingga</a
+                  >
+                </li>
+                <li>
+                  <a href="https://data.purbalinggakab.go.id"
+                    >Open Data Purbalingga</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            &copy; 2026 Pemerintah Kabupaten Purbalingga. Hak Cipta Dilindungi
+            Undang-Undang.
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/news-handler.js"></script>
+    <script src="js/dashboard-handler.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+    <script type="module" src="js/auth-handler.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const newsContainer = document.getElementById("newsContainer");
+        if (newsContainer) {
+          newsContainer.innerHTML = "<p>Memuat berita terbaru...</p>";
+          // Delay sedikit untuk memberi waktu modul firebase/news-handler dimuat
+          setTimeout(async () => {
+              const allNews = await window.newsHandler.getNews();
+              newsContainer.innerHTML = "";
+              
+              if(allNews.length === 0) {
+                  newsContainer.innerHTML = "<p>Belum ada berita.</p>";
+                  return;
+              }
+          allNews.slice(0, 2).forEach((news) => {
+            const dateFormatted = new Date(news.date).toLocaleDateString(
+              "id-ID",
+              { day: "2-digit", month: "long", year: "numeric" },
+            );
+            const card = `
+                        <article class="news-card fade-in">
+                            <div class="news-img" style="${news.image ? `background-image: url('${news.image}'); background-size: cover; background-position: center; position: relative;` : ""}">
+                                <span class="news-tag">${news.category}</span>
+                                ${!news.image ? '<i class="fa-solid fa-newspaper fa-2x"></i>' : ""}
+                            </div>
+                            <div class="news-body">
+                                <div class="news-meta">${dateFormatted.toUpperCase()} • ${news.author}</div>
+                                <h3 class="news-title">${news.title}</h3>
+                                <p style="font-size: 0.875rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">${news.summary ? news.summary : news.content.substring(0, 100) + '...'}</p>
+                                <a href="berita.html?id=${news.id}" class="read-more-btn" style="color: var(--accent); font-weight: 600; font-size: 0.875rem; text-decoration: none;">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+                    `;
+            newsContainer.insertAdjacentHTML("beforeend", card);
+          });
+          
+          }, 500); // 500ms delay
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualisasi Data - SIKELANA Purbalingga</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .viz-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .iframe-container {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        background: white;
+      }
+      .iframe-header {
+        padding: 1rem 1.5rem;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--success);
+        background: #ecfdf5;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--success);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+      }
+      .loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        pointer-events: none;
+        backdrop-filter: blur(5px);
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+      .loader-overlay.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .spinner-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .spinner-ring {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f1f5f9;
+        border-top: 4px solid var(--primary-alt);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-text {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+        animation: pulseText 1.5s ease-in-out infinite;
+      }
+      @keyframes pulseText {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div
+            class="logo-text"
+            style="display: flex; align-items: center; gap: 0.75rem"
+          >
+            <img
+              src="assets\images\GKL20_purbalingga - Koleksilogo.com.png"
+              alt="Logo Purbalingga"
+              style="height: 40px"
+            />
+            <div style="line-height: 1">
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--primary);
+                  font-weight: 800;
+                  letter-spacing: 2px;
+                "
+              >
+                SIKELANA
+              </div>
+              <div
+                style="
+                  font-size: 0.65rem;
+                  color: var(--text-muted);
+                  font-weight: 600;
+                "
+              >
+                PURBALINGGA
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link"
+              ><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="program.html" class="nav-link"
+              ><i class="fa-solid fa-book"></i><span>Program</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="visualisasi.html" class="nav-link active"
+              ><i class="fa-solid fa-chart-pie"></i
+              ><span>Visualisasi Data</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="tentang.html" class="nav-link"
+              ><i class="fa-solid fa-info-circle"></i><span>Tentang</span></a
+            >
+          </li>
+        </ul>
+      </aside>
+      <div class="sidebar-backdrop"></div>
+      <div class="main-wrapper">
+        <header class="top-header">
+          <div class="sidebar-toggle">
+            <i class="fa-solid fa-bars" id="menuBtn"></i>
+          </div>
+          <div
+            class="header-branding"
+            style="display: flex; align-items: center; gap: 1rem"
+          >
+            <img
+              src="assets\images\kominfo-seeklogo.png"
+              alt="Logo Kominfo"
+              style="height: 45px"
+            />
+            <div
+              style="border-left: 2px solid var(--border); padding-left: 1rem"
+            >
+              <div
+                style="
+                  font-weight: 700;
+                  color: var(--primary);
+                  font-size: 1.1rem;
+                  line-height: 1.2;
+                "
+              >
+                DINKOMINFO
+              </div>
+              <div
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-muted);
+                  font-weight: 500;
+                "
+              >
+                Kabupaten Purbalingga
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="content-body fade-in">
+          <div class="page-header fade-in delay-1">
+            <h1 class="page-title">Monitoring SIKELANA</h1>
+            <p class="page-subtitle">
+              Visualisasi dashboard pencapaian Desa Layak Anak.
+            </p>
+          </div>
+          <div class="viz-grid">
+            <div class="iframe-container">
+              <div class="iframe-header">
+                <h3 style="font-size: 1.1rem; font-weight: 600">
+                  Monitoring Skor dan Kelayakan Tempat Tinggal Anak
+                </h3>
+                <div class="status-badge">
+                  <span class="status-dot"></span>
+                  Terkoneksi (Real-time)
+                </div>
+              </div>
+              <button
+                id="toggleModeBtn"
+                class="mode-toggle-btn"
+                title="Ganti Mode (Klik/Geser)"
+              >
+                <i class="fa-solid fa-mouse-pointer"></i>
+              </button>
+              <div class="drag-overlay" id="dragOverlay"></div>
+              <div
+                id="scrollHint"
+                style="
+                  position: absolute;
+                  bottom: 20px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  background: rgba(15, 23, 42, 0.9);
+                  color: white;
+                  padding: 10px 20px;
+                  border-radius: 50px;
+                  z-index: 40;
+                  font-size: 0.85rem;
+                  font-weight: 500;
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  box-shadow: var(--shadow-lg);
+                  transition: opacity 0.5s ease;
+                  opacity: 1;
+                  pointer-events: none;
+                "
+              >
+                <i class="fa-solid fa-circle-info" style="color: #60a5fa"></i>
+                Klik ikon <i class="fa-solid fa-mouse-pointer"></i> untuk geser
+                laporan
+              </div>
+              <div
+                class="scroll-wrapper"
+                id="vizScrollWrapper"
+                style="touch-action: pan-y pan-x"
+              >
+                <div class="loader-overlay" id="lookerLoader">
+                  <div class="spinner-container">
+                    <div class="spinner-ring"></div>
+                    <div class="loading-text">MEMUAT DASHBOARD DATA...</div>
+                  </div>
+                </div>
+                <iframe
+                  id="lookerIframe"
+                  width="100%"
+                  height="800"
+                  src="https://lookerstudio.google.com/embed/reporting/6884e91c-0537-41fa-9c7a-060c9e606d1f/page/0yuqF"
+                  frameborder="0"
+                  style="border:0"
+                  allowfullscreen
+                  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  onload="
+                    setTimeout(
+                      () =>
+                        document
+                          .getElementById('lookerLoader')
+                          .classList.add('hidden'),
+                      7000,
+                    )
+                  "
+                ></iframe>
+              </div>
+              <div
+                style="
+                  padding: 1rem;
+                  background: #f8fafc;
+                  font-size: 0.875rem;
+                  color: var(--text-muted);
+                  text-align: center;
+                  border-top: 1px solid var(--border);
+                "
+              >
+                <i class="fa-solid fa-info-circle"></i> Dashboard ini terhubung
+                langsung dengan Google Looker Studio.
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer class="footer-official">
+          <div class="footer-content">
+            <div class="footer-brand">
+              <div class="logo-container">
+                <img
+                  src="assets\images\GKL20_purbalingga - Koleksilogo.com.png"
+                  alt="Logo Pemkab"
+                />
+                <img
+                  src="assets\images\kominfo-seeklogo.png"
+                  alt="Logo Kominfo"
+                />
+              </div>
+              <p
+                style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.5rem"
+              >
+                <b>SIKELANA</b>: Sistem Informasi Kecamatan Desa Layak Anak -
+                Dikelola oleh Dinas Komunikasi dan Informatika Kabupaten
+                Purbalingga.
+              </p>
+              <div class="footer-social-column">
+                <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0">
+                  Ikuti Media Sosial Kami:
+                </p>
+                <div style="display: flex; gap: 1.5rem; font-size: 1.5rem">
+                  <a
+                    href="https://www.facebook.com/dinkominfopbg"
+                    target="_blank"
+                    style="color: white"
+                    ><i class="fa-brands fa-facebook"></i
+                  ></a>
+                  <a
+                    href="https://www.instagram.com/dinkominfopbg"
+                    target="_blank"
+                    style="color: white"
+                    ><i class="fa-brands fa-instagram"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h4>Hubungi Kami</h4>
+              <ul class="footer-links">
+                <li>
+                  <i
+                    class="fa-solid fa-location-dot"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  Jl. Jend. Sudirman No. 1, Purbalingga
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-phone"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  (0281) 891000
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-envelope"
+                    style="margin-right: 0.5rem; color: var(--accent)"
+                  ></i>
+                  dinkominfo@purbalinggakab.go.id
+                </li>
+              </ul>
+            </div>
+            <div class="footer-section">
+              <h4>Tautan Terkait</h4>
+              <ul class="footer-links">
+                <li>
+                  <a href="https://purbalinggakab.go.id">Pemkab Purbalingga</a>
+                </li>
+                <li>
+                  <a href="https://kominfo.purbalinggakab.go.id"
+                    >Dinkominfo PBG</a
+                  >
+                </li>
+                <li>
+                  <a href="https://maturbup.purbalinggakab.go.id"
+                    >Maturbup Purbalingga</a
+                  >
+                </li>
+                <li>
+                  <a href="https://data.purbalinggakab.go.id"
+                    >Open Data Purbalingga</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            &copy; 2026 Pemerintah Kabupaten Purbalingga. Hak Cipta Dilindungi
+            Undang-Undang.
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/viz-handler.js"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Berita SIKELANA - Purbalingga</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .back-btn:hover {
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body style="background-color: var(--bg-main);">
+    
+    <div style="background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem;">
+        <img src="assets/images/GKL20_purbalingga - Koleksilogo.com.png" alt="Logo Pemkab" style="height: 40px;">
+        <div style="font-weight: 700; color: var(--primary); font-size: 1.2rem; display: flex; flex-direction: column;">
+            <span style="letter-spacing: 1px;">SIKELANA</span>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">PURBALINGGA</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+        
+        <div class="page-header">
+            <h1 style="color: var(--primary); margin: 0; font-size: 2rem;">Semua Berita SIKELANA</h1>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Informasi dan pembaruan terbaru mengenai Kabupaten dan Kecamatan Layak Anak.</p>
+        </div>
+
+        <div id="loader" style="text-align: center; padding: 2rem;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+            <p>Memuat berita...</p>
+        </div>
+        
+        <div class="news-grid" id="news-container">
+        </div>
+
+        <div id="error-message" style="display: none; padding: 2rem; text-align: center; color: #ef4444; background: #fef2f2; border-radius: 8px;"></div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: 4rem;">
+        &copy; 2026 Pemerintah Kabupaten Purbalingga. Hak Cipta Dilindungi Undang-Undang.
+    </footer>
+
+    <script src="js/news-handler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('news-container');
+            const loader = document.getElementById('loader');
+            const errorMessage = document.getElementById('error-message');
+
+            try {
+                const allNews = await window.newsHandler.getNews();
+                loader.style.display = 'none';
+
+                if(allNews.length === 0) {
+                    errorMessage.textContent = 'Belum ada berita yang diterbitkan.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+
+                allNews.forEach(news => {
+                    const dateFormatted = new Date(news.date).toLocaleDateString(
+                        "id-ID",
+                        { day: "2-digit", month: "long", year: "numeric" },
+                    );
+
+                    let summary = news.content.substring(0, 100) + '...';
+                    
+                    const cardHtml = `
+                        <article class="news-card fade-in" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column;">
+                            <div class="news-img" style="height: 180px; ${news.image ? "background-image: url('" + news.image + "'); background-size: cover; background-position: center; position: relative;" : "background: #eee; display:flex; align-items:center; justify-content:center; color:#ccc;"}">
+                                <span class="news-tag" style="position: absolute; top: 10px; left: 10px; background: var(--accent); color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">${news.author}</span>
+                                ${!news.image ? '<i class="fa-solid fa-newspaper fa-3x"></i>' : ""}
+                            </div>
+                            <div class="news-body" style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+                                <div class="news-meta" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">${dateFormatted.toUpperCase()} • ${news.author}</div>
+                                <h3 class="news-title" style="margin: 0 0 1rem 0; font-size: 1.2rem; color: var(--text-main);">${news.title}</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">${summary}</p>
+                                <a href="berita.html?id=${news.id}" class="read-more-btn" style="margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; text-decoration: none; align-self: flex-start;">Baca Selengkapnya <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem; margin-left: 0.3rem;"></i></a>
+                            </div>
+                        </article>
+                    `;
+                    container.insertAdjacentHTML("beforeend", cardHtml);
+                });
+
+            } catch (error) {
+                console.error("Error:", error);
+                loader.style.display = 'none';
+                errorMessage.textContent = 'Gagal memuat daftar berita.';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

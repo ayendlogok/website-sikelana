@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Berita - SIKELANA Purbalingga</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .news-detail-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .news-detail-header img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+        }
+        .news-detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .news-detail-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .news-detail-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+        .news-detail-content p {
+            margin-bottom: 1.5rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .back-btn:hover {
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body style="background-color: var(--bg-main);">
+    
+    <div style="background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem;">
+        <img src="assets/images/GKL20_purbalingga - Koleksilogo.com.png" alt="Logo Pemkab" style="height: 40px;">
+        <div style="font-weight: 700; color: var(--primary); font-size: 1.2rem; display: flex; flex-direction: column;">
+            <span style="letter-spacing: 1px;">SIKELANA</span>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">PURBALINGGA</span>
+        </div>
+    </div>
+
+    <div class="news-detail-container">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+        
+        <div id="loader" style="text-align: center; padding: 2rem;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+            <p>Memuat berita...</p>
+        </div>
+        
+        <div id="news-content-area" style="display: none;">
+            <div class="news-detail-header">
+                <img id="news-image" src="" alt="Gambar Berita" style="display: none;">
+            </div>
+            <h1 class="news-detail-title" id="news-title"></h1>
+            <div class="news-detail-meta">
+                <span id="news-category" style="background: var(--accent-light); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 600;"></span>
+                <span id="news-date"><i class="fa-solid fa-calendar"></i> </span>
+                <span id="news-author"><i class="fa-solid fa-user"></i> </span>
+            </div>
+            <div class="news-detail-content" id="news-content">
+            </div>
+        </div>
+        
+        <div id="error-message" style="display: none; padding: 2rem; text-align: center; color: #ef4444; background: #fef2f2; border-radius: 8px;"></div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+        &copy; 2026 Pemerintah Kabupaten Purbalingga. Hak Cipta Dilindungi Undang-Undang.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            const loader = document.getElementById('loader');
+            const contentArea = document.getElementById('news-content-area');
+            const errorMessage = document.getElementById('error-message');
+
+            if (!id) {
+                loader.style.display = 'none';
+                errorMessage.textContent = 'ID Berita tidak ditemukan.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/berita.php?action=get_single&id=${id}`);
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    const news = result.data;
+                    document.getElementById('news-title').textContent = news.title;
+                    document.getElementById('news-category').textContent = news.author; 
+                    
+                    const dateObj = new Date(news.date);
+                    document.getElementById('news-date').innerHTML = `<i class="fa-solid fa-calendar"></i> ${dateObj.toLocaleDateString('id-ID', {day: '2-digit', month: 'long', year: 'numeric'})}`;
+                    document.getElementById('news-author').innerHTML = `<i class="fa-solid fa-user"></i> ${news.author}`;
+                    
+                    if (news.image) {
+                        const img = document.getElementById('news-image');
+                        img.src = news.image;
+                        img.style.display = 'block';
+                    }
+
+                    document.getElementById('news-content').innerHTML = news.content.replace(/\n/g, '<br>');
+
+                    loader.style.display = 'none';
+                    contentArea.style.display = 'block';
+                } else {
+                    loader.style.display = 'none';
+                    errorMessage.textContent = result.message || 'Berita tidak ditemukan.';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                loader.style.display = 'none';
+                errorMessage.textContent = 'Gagal memuat berita. Pastikan backend server PHP berjalan. Pesan error: ' + error.message;
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
